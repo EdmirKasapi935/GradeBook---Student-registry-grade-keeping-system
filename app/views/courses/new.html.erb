@@ -1,11 +1,7 @@
-<% content_for :title, "New course" %>
-
-<h1>New course</h1>
+<%= page_header "New course" do %>
+  <%= link_to courses_path, class: "btn btn-outline-secondary" do %>
+    <i class="bi bi-arrow-left me-1"></i>Back to courses
+  <% end %>
+<% end %>
 
 <%= render "form", course: @course %>
-
-<br>
-
-<div>
-  <%= link_to "Back to courses", courses_path %>
-</div>

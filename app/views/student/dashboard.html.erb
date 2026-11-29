@@ -1,31 +1,42 @@
-<h1 class="mb-1">Welcome, <%= Current.user.name %></h1>
-<p class="text-muted mb-4">Your courses and overall grades.</p>
+<%= page_header "Welcome, #{Current.user.name}", "Your courses and overall grades" %>
 
-<% if @enrollments.any? %>
-  <table class="table table-striped align-middle">
-    <thead>
-      <tr>
-        <th>Code</th>
-        <th>Course</th>
-        <th>Semester</th>
-        <th>Overall grade</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @enrollments.each do |enrollment| %>
-        <tr>
-          <td><%= enrollment.course.code %></td>
-          <td><%= enrollment.course.name %></td>
-          <td><%= enrollment.course.semester %></td>
-          <td><strong><%= enrollment.overall_grade %></strong></td>
-          <td class="text-end">
-            <%= link_to "View grades", student_course_path(enrollment.course), class: "btn btn-sm btn-outline-primary" %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% else %>
-  <p>You are not enrolled in any courses yet.</p>
-<% end %>
+<div class="card card-outline card-primary">
+  <div class="card-header">
+    <h5 class="mb-0"><i class="bi bi-journal-check me-1"></i>My courses</h5>
+  </div>
+
+  <% if @enrollments.any? %>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Course</th>
+              <th>Semester</th>
+              <th class="text-center">Overall grade</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @enrollments.each do |enrollment| %>
+              <tr>
+                <td class="fw-semibold"><%= enrollment.course.code %></td>
+                <td><%= enrollment.course.name %></td>
+                <td><span class="badge text-bg-secondary"><%= enrollment.course.semester %></span></td>
+                <td class="text-center"><strong><%= enrollment.overall_grade %></strong></td>
+                <td class="text-end">
+                  <%= link_to student_course_path(enrollment.course), class: "btn btn-sm btn-outline-primary" do %>
+                    <i class="bi bi-eye me-1"></i>View grades
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% else %>
+    <div class="card-body text-muted">You are not enrolled in any courses yet.</div>
+  <% end %>
+</div>

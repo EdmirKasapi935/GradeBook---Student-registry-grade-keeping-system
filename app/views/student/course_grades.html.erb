@@ -1,40 +1,49 @@
-<h1><%= @course.code %>: <%= @course.name %></h1>
-<p class="text-muted"><%= @course.semester %></p>
-
-<% if @assessment_items.any? %>
-  <table class="table table-striped align-middle">
-    <thead>
-      <tr>
-        <th>Assessment</th>
-        <th>Weight</th>
-        <th>Your score</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @assessment_items.each do |item| %>
-        <% grade = @grades_by_item[item.id] %>
-        <tr>
-          <td><%= item.title %></td>
-          <td><%= number_to_percentage(item.weight * 100, precision: 1, strip_insignificant_zeros: true) %></td>
-          <td>
-            <% if grade %>
-              <%= grade.score %>
-            <% else %>
-              <span class="text-muted">Not graded yet</span>
-            <% end %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
-    <tfoot>
-      <tr>
-        <th colspan="2">Overall grade</th>
-        <th><%= @enrollment.overall_grade %></th>
-      </tr>
-    </tfoot>
-  </table>
-<% else %>
-  <p>Your instructor hasn't set up any assessments for this course yet.</p>
+<%= page_header "#{@course.code}: #{@course.name}", @course.semester do %>
+  <%= link_to student_dashboard_path, class: "btn btn-outline-secondary" do %>
+    <i class="bi bi-arrow-left me-1"></i>Back to my courses
+  <% end %>
 <% end %>
 
-<%= link_to "Back to my courses", student_dashboard_path %>
+<div class="card card-outline card-primary">
+  <div class="card-header">
+    <h5 class="mb-0"><i class="bi bi-clipboard-data me-1"></i>My grades</h5>
+  </div>
+
+  <% if @assessment_items.any? %>
+    <div class="card-body p-0">
+      <table class="table table-striped align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Assessment</th>
+            <th>Weight</th>
+            <th>Your score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @assessment_items.each do |item| %>
+            <% grade = @grades_by_item[item.id] %>
+            <tr>
+              <td><%= item.title %></td>
+              <td><%= percentage(item.weight) %></td>
+              <td>
+                <% if grade %>
+                  <%= grade.score %>
+                <% else %>
+                  <span class="badge text-bg-light">Not graded yet</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot class="table-group-divider">
+          <tr>
+            <th colspan="2">Overall grade</th>
+            <th><%= @enrollment.overall_grade %></th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  <% else %>
+    <div class="card-body text-muted">Your instructor hasn't set up any assessments for this course yet.</div>
+  <% end %>
+</div>

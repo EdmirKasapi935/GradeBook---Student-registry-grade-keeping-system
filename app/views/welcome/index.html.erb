@@ -1,10 +1,11 @@
-<h1 class="mb-4">Courses offered</h1>
+<%= page_header "Courses offered", "Courses from the last five semesters" %>
 
 <% if @courses.any? %>
-  <div data-controller="semester-filter">
-    <div class="mb-3 col-md-3">
-      <label for="semester-select" class="form-label">Semester</label>
-      <select id="semester-select" class="form-select"
+  <div class="card card-outline card-primary" data-controller="semester-filter">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h5 class="mb-0 me-auto"><i class="bi bi-journal-bookmark me-1"></i>Courses</h5>
+      <label for="semester-select" class="col-form-label">Semester</label>
+      <select id="semester-select" class="form-select form-select-sm w-auto"
               data-semester-filter-target="select"
               data-action="change->semester-filter#filter">
         <option value="">All semesters</option>
@@ -14,35 +15,41 @@
       </select>
     </div>
 
-    <table class="table table-striped align-middle">
-      <thead>
-        <tr>
-          <th>Code</th>
-          <th>Name</th>
-          <th>Semester</th>
-          <th>Enrolled students</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @courses.each do |course| %>
-          <tr data-semester-filter-target="row" data-semester="<%= course.semester %>">
-            <td><%= link_to course.code, course_enrollments_path(course) %></td>
-            <td><%= course.name %></td>
-            <td><%= course.semester %></td>
-            <td><%= course.enrollments.size %></td>
-            <td class="text-end">
-              <a href="#" data-bs-toggle="modal" data-bs-target="#stats-<%= course.id %>">Statistics</a>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Name</th>
+              <th>Semester</th>
+              <th class="text-center">Enrolled students</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @courses.each do |course| %>
+              <tr data-semester-filter-target="row" data-semester="<%= course.semester %>">
+                <td><%= link_to course.code, course_enrollments_path(course), class: "fw-semibold" %></td>
+                <td><%= course.name %></td>
+                <td><span class="badge text-bg-secondary"><%= course.semester %></span></td>
+                <td class="text-center"><%= course.enrollments.size %></td>
+                <td class="text-end">
+                  <a href="#" class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#stats-<%= course.id %>">
+                    <i class="bi bi-bar-chart-line me-1"></i>Statistics
+                  </a>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <% @courses.each do |course| %>
     <%= render "statistics_modal", course: course %>
   <% end %>
 <% else %>
-  <p>No courses yet.</p>
+  <div class="card"><div class="card-body text-muted">No courses yet.</div></div>
 <% end %>

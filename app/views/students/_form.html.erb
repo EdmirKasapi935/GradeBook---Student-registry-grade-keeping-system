@@ -1,38 +1,41 @@
-<div class="col-md-6">
-  <% if student.errors.any? %>
-    <div class="alert alert-danger">
-      <ul class="mb-0">
-        <% student.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<div class="row">
+  <div class="col-lg-8 col-xl-6">
+    <div class="card card-outline card-primary">
+      <%= form_with model: student, url: (student.persisted? ? student_path(student) : students_path) do |f| %>
+        <div class="card-body">
+          <%= render "shared/errors", object: student %>
 
-  <%= form_with model: student, url: (student.persisted? ? student_path(student) : students_path) do |f| %>
-    <div class="mb-3">
-      <%= f.label :name, class: "form-label" %>
-      <%= f.text_field :name, class: "form-control" %>
-    </div>
-    <div class="mb-3">
-      <%= f.label :surname, class: "form-label" %>
-      <%= f.text_field :surname, class: "form-control" %>
-    </div>
-    <div class="mb-3">
-      <%= f.label :email_address, "Email", class: "form-label" %>
-      <%= f.email_field :email_address, class: "form-control" %>
-    </div>
-    <div class="mb-3">
-      <%= f.label :password, class: "form-label" %>
-      <%= f.password_field :password, class: "form-control" %>
-      <% if student.persisted? %>
-        <div class="form-text">Leave blank to keep the current password.</div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <%= f.label :name, class: "form-label" %>
+              <%= f.text_field :name, class: "form-control" %>
+            </div>
+            <div class="col-md-6 mb-3">
+              <%= f.label :surname, class: "form-label" %>
+              <%= f.text_field :surname, class: "form-control" %>
+            </div>
+          </div>
+          <div class="mb-3">
+            <%= f.label :email_address, "Email", class: "form-label" %>
+            <%= f.email_field :email_address, class: "form-control" %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :password, class: "form-label" %>
+            <%= f.password_field :password, class: "form-control" %>
+            <div class="form-text">
+              <% if student.persisted? %>Leave blank to keep the current password. <% end %>
+              At least 8 characters, with an uppercase letter, a lowercase letter and a number.
+            </div>
+          </div>
+          <div class="mb-0">
+            <%= f.label :password_confirmation, "Confirm password", class: "form-label" %>
+            <%= f.password_field :password_confirmation, class: "form-control" %>
+          </div>
+        </div>
+        <div class="card-footer">
+          <%= f.submit "Save student", class: "btn btn-primary" %>
+        </div>
       <% end %>
     </div>
-    <div class="mb-3">
-      <%= f.label :password_confirmation, "Confirm password", class: "form-label" %>
-      <%= f.password_field :password_confirmation, class: "form-control" %>
-    </div>
-    <%= f.submit "Save", class: "btn btn-primary" %>
-  <% end %>
+  </div>
 </div>

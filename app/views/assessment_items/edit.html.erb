@@ -1,3 +1,7 @@
-<h1>Edit assessment item</h1>
+<%= page_header "Edit assessment item", "#{@course.code}, #{@course.semester}" do %>
+  <%= link_to course_assessment_items_path(@course), class: "btn btn-outline-secondary" do %>
+    <i class="bi bi-arrow-left me-1"></i>Back to assessment items
+  <% end %>
+<% end %>
+
 <%= render "form", assessment_item: @assessment_item %>
-<%= link_to "Back to assessment items", course_assessment_items_path(@course), class: "d-inline-block mt-3" %>

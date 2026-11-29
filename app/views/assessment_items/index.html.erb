@@ -1,49 +1,54 @@
-<h1><%= @course.code %>: <%= @course.name %></h1>
-<p class="text-muted"><%= @course.semester %> · Assessment items</p>
-
-<%= link_to "New assessment item", new_course_assessment_item_path(@course), class: "btn btn-primary mb-3" %>
-
-<% if @assessment_items.any? %>
-  <table class="table table-striped align-middle">
-    <thead>
-      <tr>
-        <th>Title</th>
-        <th>Weight</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @assessment_items.each do |item| %>
-        <tr>
-          <td><%= item.title %></td>
-          <td><%= number_to_percentage(item.weight * 100, precision: 1, strip_insignificant_zeros: true) %></td>
-          <td class="text-end">
-            <%= link_to "Edit", edit_course_assessment_item_path(@course, item), class: "btn btn-sm btn-outline-secondary" %>
-            <%= button_to "Delete", course_assessment_item_path(@course, item), method: :delete,
-                  class: "btn btn-sm btn-outline-danger",
-                  form: { style: "display:inline", data: { turbo_confirm: "Delete this assessment item?" } } %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
-    <tfoot>
-      <tr>
-        <th>Total</th>
-        <th><%= number_to_percentage(@course.total_weight * 100, precision: 1, strip_insignificant_zeros: true) %></th>
-        <th></th>
-      </tr>
-    </tfoot>
-  </table>
-
-  <% unless @course.weights_complete? %>
-    <div class="alert alert-warning">
-      The weights of this course add up to
-      <%= number_to_percentage(@course.total_weight * 100, precision: 1, strip_insignificant_zeros: true) %>.
-      They should add up to 100%.
-    </div>
+<%= page_header "#{@course.code}: #{@course.name}", "#{@course.semester} · Assessment items" do %>
+  <%= link_to new_course_assessment_item_path(@course), class: "btn btn-primary" do %>
+    <i class="bi bi-plus-lg me-1"></i>New assessment item
   <% end %>
-<% else %>
-  <p>No assessment items yet.</p>
+  <%= link_to course_path(@course), class: "btn btn-outline-secondary" do %>
+    <i class="bi bi-arrow-left me-1"></i>Back to course
+  <% end %>
 <% end %>
 
-<%= link_to "Back to course", course_path(@course) %>
+<% if @assessment_items.any? && !@course.weights_complete? %>
+  <div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle-fill me-1"></i>
+    The weights of this course add up to <strong><%= percentage(@course.total_weight) %></strong>. They should add up to 100%.
+  </div>
+<% end %>
+
+<div class="card card-outline card-primary">
+  <% if @assessment_items.any? %>
+    <div class="card-body p-0">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Weight</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @assessment_items.each do |item| %>
+            <tr>
+              <td><%= item.title %></td>
+              <td><%= percentage(item.weight) %></td>
+              <td class="text-end text-nowrap">
+                <%= link_to "Edit", edit_course_assessment_item_path(@course, item), class: "btn btn-sm btn-outline-secondary" %>
+                <%= button_to "Delete", course_assessment_item_path(@course, item), method: :delete,
+                      class: "btn btn-sm btn-outline-danger",
+                      form: { style: "display:inline", data: { turbo_confirm: "Delete this assessment item?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot class="table-group-divider">
+          <tr>
+            <th>Total</th>
+            <th><%= percentage(@course.total_weight) %></th>
+            <th></th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  <% else %>
+    <div class="card-body text-muted">No assessment items yet.</div>
+  <% end %>
+</div>

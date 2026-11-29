@@ -1,17 +1,26 @@
+<% content_for :title, "Log in" %>
+
 <div class="row justify-content-center">
-  <div class="col-md-4">
-    <h1 class="h3 mb-3">Log in</h1>
-    <%= form_with url: session_path do |form| %>
-      <div class="mb-3">
-        <%= form.label :email_address, "Email", class: "form-label" %>
-        <%= form.email_field :email_address, required: true, autofocus: true,
-              value: params[:email_address], class: "form-control" %>
+  <div class="col-md-6 col-lg-4">
+    <div class="card card-outline card-primary mt-4">
+      <div class="card-header text-center">
+        <h1 class="h3 mb-0"><i class="bi bi-mortarboard-fill me-2"></i>Gradebook</h1>
       </div>
-      <div class="mb-3">
-        <%= form.label :password, class: "form-label" %>
-        <%= form.password_field :password, required: true, class: "form-control" %>
+      <div class="card-body">
+        <p class="text-center text-muted">Sign in to continue</p>
+        <%= form_with url: session_path do |form| %>
+          <div class="input-group mb-3">
+            <%= form.email_field :email_address, required: true, autofocus: true,
+                  value: params[:email_address], placeholder: "Email", class: "form-control" %>
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          </div>
+          <div class="input-group mb-3">
+            <%= form.password_field :password, required: true, placeholder: "Password", class: "form-control" %>
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+          </div>
+          <%= form.submit "Log in", class: "btn btn-primary w-100" %>
+        <% end %>
       </div>
-      <%= form.submit "Log in", class: "btn btn-primary w-100" %>
-    <% end %>
+    </div>
   </div>
 </div>

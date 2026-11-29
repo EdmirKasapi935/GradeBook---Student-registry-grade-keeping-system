@@ -1,4 +1,7 @@
-<h1>Edit grade for <%= @enrollment.student.full_name %></h1>
-<p class="text-muted"><%= @course.code %>, <%= @course.semester %></p>
+<%= page_header "Edit grade for #{@enrollment.student.full_name}", "#{@course.code}, #{@course.semester}" do %>
+  <%= link_to course_enrollment_grades_path(@course, @enrollment), class: "btn btn-outline-secondary" do %>
+    <i class="bi bi-arrow-left me-1"></i>Back to grades
+  <% end %>
+<% end %>
+
 <%= render "form", grade: @grade %>
-<%= link_to "Back to grades", course_enrollment_grades_path(@course, @enrollment), class: "d-inline-block mt-3" %>

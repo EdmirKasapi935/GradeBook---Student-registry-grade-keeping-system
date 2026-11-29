@@ -1,3 +1,7 @@
-<h1>New student</h1>
+<%= page_header "New student" do %>
+  <%= link_to students_path, class: "btn btn-outline-secondary" do %>
+    <i class="bi bi-arrow-left me-1"></i>Back to students
+  <% end %>
+<% end %>
+
 <%= render "form", student: @student %>
-<%= link_to "Back to students", students_path, class: "d-inline-block mt-3" %>

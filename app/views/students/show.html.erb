@@ -1,20 +1,39 @@
-<h1><%= @student.full_name %></h1>
-<p class="text-muted"><%= @student.email_address %></p>
-
-<h5 class="mt-4">Enrolled courses</h5>
-<% if @student.courses.any? %>
-  <ul>
-    <% @student.courses.each do |course| %>
-      <li><%= course.code %>: <%= course.name %> (<%= course.semester %>)</li>
-    <% end %>
-  </ul>
-<% else %>
-  <p>Not enrolled in any courses.</p>
+<%= page_header @student.full_name, @student.email_address do %>
+  <%= link_to "Edit", edit_student_path(@student), class: "btn btn-outline-secondary" %>
+  <%= button_to "Delete", student_path(@student), method: :delete, class: "btn btn-outline-danger",
+        form: { data: { turbo_confirm: "Delete this student and all their enrollments?" } } %>
+  <%= link_to students_path, class: "btn btn-outline-secondary" do %>
+    <i class="bi bi-arrow-left me-1"></i>Back to students
+  <% end %>
 <% end %>
 
-<div class="d-flex gap-2 mt-4">
-  <%= link_to "Edit", edit_student_path(@student), class: "btn btn-secondary" %>
-  <%= button_to "Delete", student_path(@student), method: :delete, class: "btn btn-danger",
-        form: { data: { turbo_confirm: "Delete this student and all their enrollments?" } } %>
-  <%= link_to "Back to students", students_path, class: "btn btn-link" %>
+<div class="card card-outline card-primary">
+  <div class="card-header">
+    <h5 class="mb-0"><i class="bi bi-journal-bookmark me-1"></i>Enrolled courses</h5>
+  </div>
+
+  <% if @student.courses.any? %>
+    <div class="card-body p-0">
+      <table class="table table-striped align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Semester</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @student.courses.each do |course| %>
+            <tr>
+              <td class="fw-semibold"><%= course.code %></td>
+              <td><%= course.name %></td>
+              <td><span class="badge text-bg-secondary"><%= course.semester %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="card-body text-muted">Not enrolled in any courses.</div>
+  <% end %>
 </div>
