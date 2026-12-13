@@ -11,6 +11,6 @@ The application also provides a JSON API for student transcripts, grade submissi
 ## Deployment
 
 - **Live application:** https://gradebook-student-registry-grade-keeping.onrender.com
-- **Source code:** https://github.com/EdmirKasapi935/GradeBook---Student-registry-grade-keeping-system
+- **Source code:** https://github.com/EdmirKasapi935/GradeBook---Student-registry-grade-keeping-system (This repository, link added for convenience)
 
 The application is hosted on Render with a PostgreSQL database. Because it runs on the free tier, the first request after a period of inactivity can take up to a minute.
